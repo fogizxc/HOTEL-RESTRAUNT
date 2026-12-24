@@ -1,0 +1,2 @@
+# Secret rotation
+Webhook secret: set the new secret in the gateway dashboard in addition to the old one (dual window), deploy app accepting both, remove old after 24 h. API key secret: create new key, deploy, revoke old. DB passwords: create new credential, roll app, revoke old. Session/CSRF secrets: rotate with overlap (accept previous for 1 session lifetime). KMS: rotate key, re-wrap data keys (no data re-encryption needed). Record each rotation (date, who, ticket).

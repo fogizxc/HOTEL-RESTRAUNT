@@ -1,0 +1,2 @@
+# Restore from backup
+1. Declare incident; stop writes (maintenance mode). 2. Restore PITR to a NEW instance at the chosen timestamp. 3. Run `docs/build/schema/checks.sql` and the isolation test against it. 4. Re-apply deletion ledger (completed `data_subject_requests` after the restore point). 5. Reconcile payments: fetch Razorpay payments/refunds for the gap window and compare; post missing via normal webhooks/jobs. 6. Switch app to the new instance, rotate DB credentials. 7. Record RPO/RTO achieved. Drill quarterly; a restore that was never tested is not a backup.

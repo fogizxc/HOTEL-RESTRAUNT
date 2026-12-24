@@ -1,0 +1,9 @@
+title = "hospitalityos"
+[extend]
+useDefault = true
+[[rules]]
+id = "razorpay-keys"
+description = "Razorpay key id/secret-like strings"
+regex = '''rzp_(live|test)_[A-Za-z0-9]{8,}'''
+[allowlist]
+paths = ['''frontend/stitch-export/''', '''handoff/''']

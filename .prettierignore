@@ -1,0 +1,6 @@
+node_modules
+dist
+coverage
+frontend/stitch-export
+handoff
+docs/build/openapi/openapi.yaml

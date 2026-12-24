@@ -1,0 +1,2 @@
+# Suspected cross-tenant exposure
+Freeze deploys; disable the route/feature flag; snapshot logs and DB for forensics; use `audit_events` + request logs (hashed tenant ids) to list affected tenants/rows; notify affected tenants immediately; legal/privacy review of regulator and individual notifications (DPDP); write a failing regression test generated from the route; fix; add to `SECURITY_TESTS.md` suite; blameless review in 5 working days.
