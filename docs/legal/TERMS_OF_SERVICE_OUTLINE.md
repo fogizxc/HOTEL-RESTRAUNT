@@ -1,0 +1,2 @@
+# Terms of service outline (DRAFT) — platform and tenants
+Parties; service description and plan entitlements; acceptable use; tenant responsibilities (accuracy of tax configuration, lawful guest data collection, staff access control); fees, trial, grace and suspension (data kept, export allowed); payments via Razorpay (tenant merchant of record; our role); availability targets (SLA numbers set by owner); data ownership and export on exit; confidentiality; liability limits; termination; governing law and jurisdiction; changes.

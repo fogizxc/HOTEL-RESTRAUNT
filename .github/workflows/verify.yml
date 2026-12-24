@@ -1,0 +1,37 @@
+name: verify
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: { contents: read }
+jobs:
+  app:
+    # Becomes meaningful when phase 01 slice 1 lands package-lock.json; until then it only runs the pack checks.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: ci_only_password }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SUPERUSER_URL: postgresql://postgres:ci_only_password@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml==6.0.2 openapi-spec-validator==0.7.1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Install gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz gitleaks
+          sudo mv gitleaks /usr/local/bin/
+      - name: Install dependencies
+        run: if [ -f package-lock.json ]; then npm ci; else echo "no lockfile yet"; fi
+      - name: .env.example must contain names only
+        run: if grep -nE '^[A-Z_]+=.+' .env.example; then echo 'values found'; exit 1; fi
+      - name: make verify
+        run: if [ -f package-lock.json ]; then make verify; else make pack-check openapi-validate db-validate secrets; fi

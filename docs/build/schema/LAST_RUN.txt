@@ -1,0 +1,100 @@
+# Output of docs/build/schema/validate.sh against PostgreSQL 16.16 (scratch DB), 2026-12-19
+applied 01_foundation.sql
+applied 02_platform_subscription.sql
+applied 03_billing_payments.sql
+applied 04_hotel_pms.sql
+applied 05_restaurant_pos_qr.sql
+applied 06_kitchen_kds.sql
+applied 07_housekeeping_maintenance.sql
+applied 08_inventory_procurement.sql
+applied 09_finance_accounting.sql
+applied 10_crm_loyalty_guest.sql
+applied 11_hr_workforce.sql
+applied 12_reports_bi_hardening.sql
+applied seed_permissions.sql (242 permissions)
+PASS: every tenant table has tenant_id + FORCE RLS + policy
+PASS: all tenant primary keys start with tenant_id
+PASS: all tenant-to-tenant foreign keys are composite with tenant_id
+PASS: no float columns; every *_minor column is bigint
+PASS: runtime roles are not superuser/bypassrls/owner and cannot create objects
+PASS: 14 append-only tables blocked by trigger and by grants
+PASS: double-booking, overbooking, negative-stock and duplicate-posting guards present
+STRUCTURE CHECKS: ALL PASSED (170 tables)
+PASS: no tenant context => zero rows readable
+PASS: no tenant context => insert denied (RLS)
+PASS: tenant A sees only its 2 properties
+PASS: tenant A sees only its own tenants row
+PASS: A cannot read B property by id
+PASS: A cannot insert rows for tenant B (WITH CHECK)
+PASS: A cannot update B rows (0 rows affected)
+PASS: composite FK blocks A row pointing at B property
+PASS: composite FK blocks room type from another property
+PASS: property scope hides other property rooms
+PASS: property scope blocks write into other property
+PASS: platform role cannot read tenant business tables
+PASS: runtime role cannot create tables
+PASS: runtime role cannot disable RLS
+PASS: audit UPDATE denied to runtime
+PASS: audit DELETE denied to runtime
+PASS: audit UPDATE blocked by trigger even for a superuser
+PASS: audit TRUNCATE blocked by trigger
+PASS: overlapping room allocation rejected (double booking)
+PASS: back-to-back stay (checkout day = next arrival) allowed
+PASS: out-of-order block also collides with a booking
+PASS: selling 2 of 2 rooms OK
+PASS: selling a 3rd of 2 rooms rejected (overbooking off by default)
+PASS: explicit overbook_limit=1 permits a 3rd
+PASS: second active session on one table rejected
+PASS: overlapping table reservation rejected
+PASS: optimistic version auto-increments on update
+PASS: duplicate idempotency key rejected
+PASS: second in-house stay in same room rejected
+PASS: same restaurant order cannot be posted to folio twice
+PASS: folio entry cannot be edited
+PASS: folio entry cannot be deleted
+PASS: closed folio rejects new entries
+PASS: first invoice number is INV/26-27/000001
+PASS: rolled-back invoice does not burn a number (gapless)
+PASS: invoice total must equal components (CHECK)
+PASS: finalized invoice cannot be updated
+PASS: finalized invoice cannot be deleted
+PASS: finalized invoice lines cannot change
+PASS: finalized invoice rejects new lines
+PASS: credit note requires an original invoice
+PASS: duplicate provider payment id rejected
+PASS: refund beyond refundable balance rejected
+PASS: remaining refundable amount still works
+PASS: refund approver must differ from requester
+PASS: same payment cannot be allocated twice to one invoice
+PASS: duplicate webhook event id rejected (replay safe)
+PASS: second open shift on same drawer rejected
+PASS: shift cannot close without a count
+PASS: non-zero cash variance requires a reason
+PASS: closed cash shift is immutable
+PASS: duplicate order idempotency key rejected
+PASS: room_qr order must be tied to a stay
+PASS: split bills summing to the line total accepted
+PASS: over-allocating an order line across bills rejected
+PASS: receipt of 5 kg updates balance via ledger trigger
+PASS: issuing 10 kg when 5 on hand rejected (no negative stock)
+PASS: failed issue left balance unchanged
+PASS: duplicate stock movement idempotency key rejected
+PASS: app cannot write stock_balances directly
+PASS: stock ledger row cannot be edited
+PASS: overlapping accounting periods rejected
+PASS: unbalanced journal cannot be posted
+PASS: balanced journal posts
+PASS: posted journal cannot change
+PASS: posted journal lines cannot change
+PASS: posted journal cannot be deleted
+PASS: same source cannot be journaled twice
+PASS: points earned via ledger update the balance
+PASS: redeeming more points than owned rejected
+PASS: points balance cannot be edited directly
+PASS: consent history cannot be rewritten
+PASS: tenant B sees none of A's operational data
+drop cascades to 4 other objects
+ISOLATION TESTS: ALL PASSED
+VALIDATE OK
+
+# OpenAPI validation (openapi-spec-validator, OpenAPI 3.1.0): VALID; 466 operations, 336 paths, 126 schemas, 0 operations without x-permission

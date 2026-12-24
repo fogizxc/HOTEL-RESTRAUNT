@@ -1,0 +1,2 @@
+# Payment webhook outage or backlog
+Symptoms: intents stuck `pending`, alert on webhook failures/outbox lag. Steps: confirm endpoint health and signature secret; keep receiving (store receipts); run the "refetch pending intents" job manually; compare Razorpay dashboard vs `payments` for the window; never mark paid by hand: use the refetch job. If Razorpay is down: switch tenants to cash/manual tenders, tell staff, reconcile after (`settlement_lines`). Post-incident: add the failing event as a test fixture.

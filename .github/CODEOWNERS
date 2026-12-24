@@ -1,0 +1,5 @@
+# Changes to rules, contracts, schema and security need the owner's review.
+/CLAUDE.md                 @fogizxc
+/AGENTS.md                 @fogizxc
+/docs/build/               @fogizxc
+/.github/                  @fogizxc

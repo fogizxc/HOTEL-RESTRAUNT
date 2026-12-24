@@ -1,0 +1,18 @@
+{
+  "name": "hospitalityos",
+  "private": true,
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.0.0 <23" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:int": "npm run test:int --workspaces --if-present",
+    "arch": "depcruise apps packages --config .dependency-cruiser.cjs",
+    "contracts": "npm run generate --workspace packages/contracts --if-present",
+    "deps:age": "node scripts/check-dependency-age.mjs"
+  }
+}

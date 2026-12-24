@@ -51,4 +51,4 @@ Require `Idempotency-Key` for order creation, payment intent/capture, refunds, j
 Authorize every resource and action. Public endpoints rate-limited. Validate tenant scope on nested resources. Restrict CORS. Apply CSRF where cookie auth needs it. Verify webhook signature/timestamp/account/environment. File download re-checks authorization and entitlement and uses short-lived signed access. Never rely on collection filtering alone.
 
 ## OpenAPI
-`contracts/openapi.yaml` is a starter only. Expand all paths, parameters, DTOs, errors, scopes, state transitions and webhook contracts; validate using the project’s selected OpenAPI tool and run contract tests. Do not describe starter as complete.
+The authoritative contract is `docs/build/openapi/openapi.yaml` (generated catalogue of 466 operations; operations marked `x-contract-status: loose` must be typed in their slice).
