@@ -1,6 +1,6 @@
 # One image per app: docker build --build-arg APP=api -t hos-api .   (APP = api | worker | web)
 # Pin the base image by digest in phase 01 slice 1.
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 ARG APP
 WORKDIR /repo
 COPY package.json package-lock.json tsconfig.base.json ./
@@ -8,7 +8,7 @@ COPY apps ./apps
 COPY packages ./packages
 RUN npm ci --ignore-scripts && npm run build --workspace apps/${APP} --if-present
 
-FROM node:22-slim AS runtime
+FROM node:26-slim AS runtime
 ARG APP
 ENV NODE_ENV=production
 WORKDIR /app
